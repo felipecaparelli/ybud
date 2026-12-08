@@ -1,0 +1,36 @@
+<!-- Generated from docs/DESIGN.md. Do not edit by hand. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ybud design guide</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.55 system-ui, sans-serif; }
+    body { max-width: 72rem; margin: 0 auto; padding: 2rem; }
+    h1, h2 { line-height: 1.2; }
+    nav { border-inline-start: .25rem solid #64748b; padding-inline-start: 1rem; }
+    section { margin-block: 2rem; }
+    .status { padding: .75rem 1rem; border: 1px solid currentColor; border-radius: .4rem; }
+    .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+    .sample { min-height: 5rem; border: 1px solid #94a3b8; border-radius: .4rem; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <p><strong>Project:</strong> Ybud</p>
+    <h1>Proposed design guide</h1>
+    <p class="status">Not reviewed. This guide reflects unapproved Phase 1 design content in <code>docs/DESIGN.md</code>.</p>
+  </header>
+  <nav aria-label="Product areas">
+    Dashboard · Transactions · Accounts · Categories · Recurring Payments · Budgets &amp; Projections · Reports · Settings
+  </nav>
+  <main>
+    <section><h2>Colors and typography</h2><p>Provide legible light and dark themes. Use text or icons as well as color for status, warnings, errors, and confirmation.</p><div class="samples"><div class="sample"><strong>Financial value</strong><br>$12,345.67</div><div class="sample"><strong>Accessible status</strong><br>Confirmed</div></div></section>
+    <section><h2>Spacing and components</h2><p>Use reusable accessible forms, tables, filters, multi-select controls, dialogs, and inline-edit patterns. Label suggestions and estimates; require explicit confirmation.</p></section>
+    <section><h2>Layout and responsive behavior</h2><p>Use a desktop sidebar and support keyboard navigation, common desktop sizes, filtering, multi-select, and undo.</p></section>
+    <section><h2>Accessibility</h2><p>Provide visible focus, semantic headings and labels, announced status, sufficient contrast, text zoom, and meaning independent of color.</p></section>
+    <section><h2>Wireframes</h2><p>Not documented yet.</p></section>
+  </main>
+</body>
+</html>

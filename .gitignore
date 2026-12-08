@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+test-results/
+node_modules/
+dist/
+target/
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
