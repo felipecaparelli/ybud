@@ -32,6 +32,14 @@ case/locale behavior is explicit.
 | Change audit / undo | operation id, timestamp, actor/source, entity references and before/after values sufficient to reverse bulk operations, protected as financial data |
 | FX rate | source and target currency, effective date, precise rate and user-provided provenance; use only when explicitly selected |
 
+Seed editable categories and subcategories: Income (Salary, Freelance,
+Investments, Other Income); Housing (Rent, Mortgage, Property Taxes, Home
+Maintenance); Transportation (Car Loan, Fuel, Insurance, Maintenance);
+Utilities (Electricity, Water, Internet, Phone); Food (Groceries, Restaurants);
+Lifestyle (Entertainment, Subscriptions, Shopping, Travel); and Financial
+(Savings, Investments, Loan Interest, Banking Fees). Category names alone do not
+determine whether a movement is spending, a transfer or a savings allocation.
+
 ## Invariants and lifecycle
 
 - Each transaction belongs to one account and has that account's currency;
