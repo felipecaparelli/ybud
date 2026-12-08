@@ -1,0 +1,9 @@
+-- M2 schema boundary only; this migration stores no financial or user data.
+CREATE TABLE IF NOT EXISTS schema_migrations (
+    version INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT OR IGNORE INTO schema_migrations (version, name)
+VALUES (1, 'initial-schema-boundary');

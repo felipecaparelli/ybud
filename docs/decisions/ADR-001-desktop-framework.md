@@ -1,6 +1,7 @@
 # ADR-001: Desktop framework
 
-Status: Proposed; pending architecture approval and platform validation.
+Status: Accepted. Windows 11 x64 is validated for the M2 foundation; macOS
+Apple Silicon validation remains required.
 
 ## Context
 
@@ -34,5 +35,8 @@ Record exact versions and evidence during implementation. References:
 [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/),
 [distribution](https://v2.tauri.app/distribute/) and
 [security capabilities](https://v2.tauri.app/security/capabilities/).
-Direct access was blocked during Phase 1; current compatibility and the linked
-content have not been verified.
+Verified on 2026-12-08 with Windows 11 x64: Node.js 22.22.2, Rust 1.100.1,
+Tauri 2.13.0, React 19.3.1, TypeScript 6.0.3, Vite 8.4.2, Visual C++ Build Tools
+17.14.37906.3, and WebView2 158.0.4370.61. The release executable built and
+remained running during the saved smoke check. macOS Apple Silicon compatibility,
+signing, and packaging remain unverified.

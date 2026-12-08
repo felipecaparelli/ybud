@@ -1,6 +1,7 @@
 # ADR-003: Statement import and provenance
 
-Status: Proposed; pending approval.
+Status: Accepted for implementation planning; detail remains subject to mapped
+fixtures and SPEC acceptance.
 
 ## Context
 
