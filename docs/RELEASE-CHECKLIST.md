@@ -6,9 +6,9 @@ Never mark a check passed without running it. A human gives final approval.
 ## Requirement checks
 | ID | Check | Method | Result |
 |---|---|---|---|
-| AC-1 | Import commits atomically or leaves no partial batch | Automated | Not run: application not implemented |
-| AC-2 | Uncertain duplicate requires explicit review | Both | Not run: application not implemented |
-| AC-3 | Invalid import reports sanitized errors and retains source | Automated | Not run: application not implemented |
+| AC-1 | Import commits atomically or leaves no partial batch | Automated | Partial: session-only staged Save/Cancel is tested; durable batch and ledger commit are not implemented |
+| AC-2 | Uncertain duplicate requires explicit review | Both | Partial: synthetic CSV staging tests and UI tests require Keep/Skip; manual visual review pending |
+| AC-3 | Invalid import reports sanitized errors and retains source | Automated | Partial: parser/error and in-memory source retention tests pass; durable source storage is not implemented |
 | AC-4 | Bulk/rule changes are auditable, undoable, and respect manual category | Automated | Not run: application not implemented |
 | AC-5 | Transfers, cards, settlements, and refunds are counted correctly | Automated | Not run: application not implemented |
 | AC-6 | Unconfirmed recurrence never creates forecast entries | Automated | Not run: application not implemented |
@@ -45,6 +45,11 @@ Never mark a check passed without running it. A human gives final approval.
 | AC-37 | Limited history is disclosed and never invents an amount | Both | Not run: application not implemented |
 | AC-38 | Recurrence money and date boundaries are exact | Automated | Not run: application not implemented |
 | AC-39 | Recurrence edits remain scenario-local and preserve history | Automated | Not run: application not implemented |
+| AC-40 | Explicit browser selection opens a review without auto-commit | Both | Not run: future feature not implemented |
+| AC-41 | Extracted fields remain exact, labeled, editable, and traceable | Both | Not run: future feature not implemented |
+| AC-42 | Ybud accepts only validated browser drafts into staging | Automated | Not run: future feature not implemented |
+| AC-43 | Optional Gmail access is least-privilege and creates drafts only | Both | Not run: future feature not implemented |
+| AC-44 | Stale or failed handoffs preserve existing staged data | Automated | Not run: future feature not implemented |
 
 ## Release steps
 - [ ] Fresh-context review completed.

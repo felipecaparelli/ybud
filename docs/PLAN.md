@@ -2,11 +2,13 @@
 
 # Implementation plan
 
-Phase 1 documentation and architecture approval is complete. M2 now has a
-scaffolded React/Tauri application, a versioned migration boundary, lockfiles,
-and a passing foundation test workflow. Windows 11 is build- and launch-verified;
-macOS Apple Silicon remains unverified. No financial feature, production
-encryption, or real-data connection is implemented.
+Phase 1 documentation and architecture approval is complete. M2 has a scaffolded
+React/Tauri application, a versioned migration boundary, synthetic account
+persistence, lockfiles, and a passing foundation test workflow. M3 begins with
+session-only CSV/XLSX statement staging on Windows. AC-1 through AC-3 and the
+scoped import-dashboard DESIGN are accepted; other migrated criteria and design
+remain proposed. macOS Apple Silicon and production encryption remain
+unverified. No ledger transaction or real-data connection is implemented.
 
 ## Definition of ready
 A Shared, multi-file, or unclear change starts only after the developer approves this card:
@@ -55,9 +57,10 @@ Before calling a task done:
 ## Milestones
 - [x] M1: Documentation and architecture approval; owner Felipe; closed 2026-12-08; record: `docs/plans/M1.md`.
 - [ ] M2: Foundation and platform validation; in progress on Windows, with macOS Apple Silicon outstanding.
-- [ ] M3: Import and transaction organization; blocked by M2.
+- [ ] M3: Import and transaction organization; staging slice implemented on Windows while M2 platform validation remains open.
 - [ ] M4: Recurrence and planning; blocked by M3.
 - [ ] M5: Dashboard, reports, and release hardening; blocked by M4.
+- [ ] M6: Browser and email capture; proposed as a separate future feature and blocked by protected durable import plus M5 security/release gates.
 
 ## Phase 1 gate
 Before application code:
@@ -75,6 +78,7 @@ Before application code:
 | M3 | CSV/XLSX import, mapping, preview, corrections, provenance, duplicate review, categories, rules, audit and undo | Invalid inputs, locales, rollback, repeated imports, rules, and manual-category precedence tested |
 | M4 | Confirmed recurrence, projections, independent scenarios, liabilities, cash, currencies, allocations | Deterministic fixtures cover month ends, leap years, recurrence anchors, estimate methods, limited history, currency rounding, card flows, refunds, FX isolation, overrides, year boundaries, and scenario independence |
 | M5 | Reports, backup/restore, encryption, installers, signing, accessibility, release verification | Supported-OS installed builds launch offline; acceptance workflow and recovery tests pass |
+| M6 | Review-first Chrome capture, Ybud intake, optional Gmail automation, permissions and recovery | AC-40 through AC-44 pass; no background or automatic ledger commit; Gmail access is separately approved and revocable |
 
 For M5, signing means documenting the unsigned personal-use installation path
 for the first release unless signing is later approved. Do not add an updater,
@@ -84,6 +88,23 @@ stable personal release.
 
 PDF/OCR, bank sync, cloud sync, AI categorization, and advanced savings goals
 require separate approval.
+
+## M6 feature plan: Browser and email capture
+1. Resolve FQ-1 through FQ-4 and approve new requirements and design. Compare a
+   page-selection/Chrome-extension flow with a narrow Gmail integration, and
+   select a local authenticated handoff; this plan does not choose one yet.
+2. Implement a manifest-v3 Chrome extension for explicit selection only. It
+   extracts reviewable fields, shows uncertainty, limits hosts and payload size,
+   and sends no background financial data.
+3. Add a validated Ybud intake boundary that maps a reviewed browser draft into
+   the existing import-staging review without bypassing duplicate review,
+   account selection, audit, protection, or atomic commit behavior.
+4. Add optional Gmail automation only after a separate ready card. Compare page
+   actions, a Gmail add-on, and Gmail API authorization; require least-privilege
+   consent, revocation, disabled-by-default settings, and draft creation only.
+5. Verify permissions, source freshness, disconnect/retry, redaction, malformed
+   payloads, extension upgrades, and protected storage with extension,
+   desktop-integration, and browser-to-desktop what-if tests.
 
 ## Cross-phase quality gates
 - Use independently labeled money and finance fixtures.
@@ -106,5 +127,8 @@ financial-calculation tests must pass.
 | Approve migrated SPEC and DESIGN proposals | Felipe | All planned areas | `docs/SPEC.md`, `docs/DESIGN.md` | Ready | `copilot/initial-definition-architecture-review` | 2026-12-08 |
 | Approve architecture and ADRs | Felipe | Architecture, Docs | `docs/ARCHITECTURE.md`, `docs/decisions/` | Done | `copilot/initial-definition-architecture-review` | 2026-12-08 |
 | Validate and scaffold foundation | Felipe / Copilot | Platform, Docs | manifests, lockfiles, `src/`, `src-tauri/`, `README.md`, `docs/ARCHITECTURE.md` | Done | `copilot/initial-definition-architecture-review` | 2026-12-08 |
+| Add synthetic account persistence | Copilot | Platform, Persistence, Docs | `src-tauri/migrations/`, `src-tauri/src/`, `docs/` | Done | `main` | 2026-12-08 |
+| Stage statement review without ledger commit | Felipe / Copilot | Import, Platform, Docs | `src/`, `src-tauri/`, manifests, lockfiles, `docs/` | Done | `main` | 2026-12-08 |
+| Approve browser and email capture feature plan | Felipe | Capture, Import, Platform, Docs | `docs/SPEC.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/PLAN.md` | Proposed | M6 | 2026-12-08 |
 | Validate macOS Apple Silicon toolchain | Felipe | Platform | `docs/ARCHITECTURE.md` | Blocked | matching macOS target | |
 | Validate encryption and key lifecycle | | Security, Persistence | `docs/ARCHITECTURE.md`, `docs/decisions/ADR-002-local-database.md` | Blocked | M1 approval | |

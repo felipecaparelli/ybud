@@ -16,6 +16,7 @@ const environment = {
 
 const checks = [
   { name: "Frontend type-check", command: npmCommand, args: ["run", "typecheck"] },
+  { name: "Import UI tests", command: npmCommand, args: ["run", "test:import"] },
   { name: "Frontend production build", command: npmCommand, args: ["run", "build"] },
   {
     name: "Rust tests",

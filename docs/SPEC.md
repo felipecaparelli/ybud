@@ -1,6 +1,7 @@
 > Project: Ybud
 
-Verified: Not reviewed. All requirements below remain proposed.
+Verified: 2026-12-08 for AC-1 through AC-3 only. All other migrated
+requirements remain proposed.
 
 ## Goals
 > PROPOSED 2026-12-08 (Documentation migration): build an offline-first,
@@ -53,6 +54,12 @@ Verified: Not reviewed. All requirements below remain proposed.
 > As a user, I can reconcile balances and cash flow, see planned versus actual
 > results, export selected reports, and back up and restore encrypted data.
 
+> PROPOSED 2026-12-08 (Future feature: browser and email capture):
+> ### Browser and email capture
+> As a user, I can select an email visible in a browser tab, review extracted
+> expense or income details in a Chrome extension, edit uncertain fields, and
+> explicitly send the reviewed draft to Ybud's staging flow.
+
 ## Constraints
 > PROPOSED 2026-12-08 (Documentation migration):
 > - Money uses signed integer minor units with currency and exponent.
@@ -79,12 +86,14 @@ Verified: Not reviewed. All requirements below remain proposed.
 - The application presents key loss as irreversible unless a separately stored recovery key is implemented and verified.
 
 ## Acceptance criteria & test cases
-> PROPOSED 2026-12-08 (Documentation migration):
-> ### Import - Area: Import
-> - **AC-1:** Given a mapped valid statement, when the user commits it, then the complete batch persists atomically and a failure or cancellation leaves no partial ledger rows.
-> - **AC-2:** Given an uncertain duplicate, when equal-value transactions may be different, then the user reviews and explicitly imports or skips the candidate.
-> - **AC-3:** Given invalid rows or a parser error, when import preview runs, then sanitized errors are shown and the original source remains available.
->
+Accepted 2026-12-08 by Felipe.
+
+### Import - Area: Import
+- **AC-1:** Given a mapped valid statement, when the user commits it, then the complete batch persists atomically and a failure or cancellation leaves no partial ledger rows.
+- **AC-2:** Given an uncertain duplicate, when equal-value transactions may be different, then the user reviews and explicitly imports or skips the candidate.
+- **AC-3:** Given invalid rows or a parser error, when import preview runs, then sanitized errors are shown and the original source remains available.
+
+> PROPOSED 2026-12-08 (Documentation migration; AC-1 through AC-3 accepted separately):
 > ### Organize - Area: Transactions
 > - **AC-4:** Given selected transactions, when the user applies a bulk category or rule, then the operation is auditable, undoable, and a manual category has precedence.
 > - **AC-5:** Given linked account transfers, card settlements, and refunds, when reports calculate, then they are counted once and their effects on cash, spending, and liabilities remain distinct.
@@ -137,6 +146,14 @@ Verified: Not reviewed. All requirements below remain proposed.
 - **AC-38:** Given money and date boundaries, when recurrence calculates, then it uses integer minor units or exact decimal arithmetic, currency precision and ROUND_HALF_UP only at final output, with start inclusive and end exclusive without timezone changes.
 - **AC-39:** Given a generated or edited recurring occurrence, when scenarios update, then recurrence ID, dates, amount, currency, method, reference period, and override state are preserved; this-only, this-and-future, and definition edits stay isolated per scenario and never modify history.
 
+> PROPOSED 2026-12-08 (Future feature: browser and email capture):
+> ### Browser and email capture - Areas: Capture, Import, Platform
+> - **AC-40:** Given an email visible in a browser tab, when the user explicitly selects content and requests capture, then a Chrome extension opens a review draft without sending, committing, categorizing, or suppressing a financial record automatically.
+> - **AC-41:** Given an extracted email draft, when uncertain or missing fields exist, then the review shows amount with currency and exponent, date, direction, account, description, confidence, and source provenance as separately editable values; money remains exact.
+> - **AC-42:** Given a reviewed browser payload, when Ybud receives it, then only a size-limited and schema-validated draft enters the existing staging flow; malformed, stale, unauthorized, or unavailable-destination payloads fail safely without ledger changes.
+> - **AC-43:** Given any optional Gmail automation, when it is enabled, then access is disabled by default, uses the least privilege required, explains its scope and revocation path, and creates only reviewable drafts; it never commits a transaction without explicit Ybud confirmation.
+> - **AC-44:** Given a captured draft, when the source email, browser page, connection, or selected field changes before transfer, then Ybud or the extension identifies the stale source or failed handoff and keeps the user's existing staged data unchanged.
+
 ## Non-goals
 - PDF text extraction and optional local OCR.
 
@@ -145,8 +162,18 @@ Verified: Not reviewed. All requirements below remain proposed.
 > - AI categorization and advanced savings goals.
 > - Treating SQLite alone as encrypted storage.
 
+> PROPOSED 2026-12-08 (Future feature: browser and email capture):
+> - Automatic posting of browser- or Gmail-derived financial records.
+
 ## Open questions / assumptions
-> (none)
+> PROPOSED 2026-12-08 (Future feature: browser and email capture):
+> - FQ-1: Which local communication and authentication boundary should connect
+>   the Chrome extension to the Ybud desktop app?
+> - FQ-2: Should Gmail automation begin with page actions, a Gmail add-on, or a
+>   Gmail API integration with explicit read-only authorization?
+> - FQ-3: What source content may be retained as provenance after transfer, and
+>   what must be redacted or discarded?
+> - FQ-4: Will the first release support arbitrary web pages or Gmail only?
 
 The Q-1 through Q-8 answers are incorporated into the accepted constraints and
 AC-13 through AC-39 above. Source: developer answers on 2026-12-08.

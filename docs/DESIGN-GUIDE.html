@@ -12,25 +12,24 @@
     nav { border-inline-start: .25rem solid #64748b; padding-inline-start: 1rem; }
     section { margin-block: 2rem; }
     .status { padding: .75rem 1rem; border: 1px solid currentColor; border-radius: .4rem; }
-    .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
-    .sample { min-height: 5rem; border: 1px solid #94a3b8; border-radius: .4rem; padding: 1rem; }
+    ul { padding-inline-start: 1.5rem; }
   </style>
 </head>
 <body>
   <header>
     <p><strong>Project:</strong> Ybud</p>
     <h1>Proposed design guide</h1>
-    <p class="status">Not reviewed. This guide reflects unapproved Phase 1 design content in <code>docs/DESIGN.md</code>.</p>
+    <p class="status">Reflects the current accepted and proposed content in <code>docs/DESIGN.md</code>; proposed content is not approved.</p>
   </header>
-  <nav aria-label="Product areas">
-    Dashboard · Transactions · Accounts · Categories · Recurring Payments · Budgets &amp; Projections · Reports · Settings
-  </nav>
+  <nav aria-label="Product areas">Dashboard &middot; Transactions &middot; Accounts &middot; Categories &middot; Recurring Payments &middot; Budgets &amp; Projections &middot; Reports &middot; Settings &middot; Browser capture</nav>
   <main>
-    <section><h2>Colors and typography</h2><p>Provide legible light and dark themes. Use text or icons as well as color for status, warnings, errors, and confirmation.</p><div class="samples"><div class="sample"><strong>Financial value</strong><br>$12,345.67</div><div class="sample"><strong>Accessible status</strong><br>Confirmed</div></div></section>
-    <section><h2>Spacing and components</h2><p>Use reusable accessible forms, tables, filters, multi-select controls, dialogs, and inline-edit patterns. Label suggestions and estimates; require explicit confirmation.</p></section>
-    <section><h2>Layout and responsive behavior</h2><p>Use a desktop sidebar and support keyboard navigation, common desktop sizes, filtering, multi-select, and undo.</p></section>
-    <section><h2>Accessibility</h2><p>Provide visible focus, semantic headings and labels, announced status, sufficient contrast, text zoom, and meaning independent of color.</p></section>
-    <section><h2>Wireframes</h2><p>Not documented yet.</p></section>
+<section><h2>Statement import dashboard</h2><ul><li>Preserve the incumbent desktop sidebar visual language and make the Dashboard&#x27;s primary task a large statement-file drop zone.</li><li>Support CSV and XLSX selection by drop and by a keyboard-accessible browse control. The user selects files, chooses one target account, and then opens a review screen; file selection never advances or saves automatically.</li><li>The review screen presents detected mappings and row previews, explicit duplicate-candidate decisions, and explicit Save and Cancel actions.</li><li>Empty, drag-active, loading, parser error, valid review, saved success, and cancelled states are visually distinct without relying on color alone.</li><li>Errors identify the next safe action without exposing statement contents.</li><li>Every action is keyboard operable with visible focus, semantic status messages, and accessible table relationships.</li></ul></section>
+<section><h2>Colors &amp; typography</h2><ul><li>Light and dark themes are available.</li><li>Financial values remain legible in tables and charts at narrow widths.</li><li>Status, error, warning, and confirmation never rely on color alone.</li><li>Type and component tokens are selected and documented before implementation.</li></ul></section>
+<section><h2>Spacing &amp; components</h2><ul><li>Reusable, accessible forms, tables, filters, multi-select controls, dialogs, and inline editing patterns.</li><li>Suggestions and estimates carry explicit labels and confirmation actions.</li><li>Errors explain the next safe action without exposing statement content.</li></ul></section>
+<section><h2>Layout &amp; responsive behavior</h2><ul><li>Desktop sidebar: Dashboard, Transactions, Accounts, Categories, Recurring Payments, Budgets &amp; Projections, Reports, and Settings.</li><li>Transaction tables support filtering, multi-select, and undo.</li><li>Layout must work with keyboard navigation and common desktop window sizes.</li></ul></section>
+<section><h2>Accessibility</h2><ul><li>Keyboard operation for every action and visible focus.</li><li>Semantic headings, labels, status messages, and table relationships.</li><li>Sufficient contrast, text zoom, and no information conveyed by color alone.</li></ul></section>
+<section><h2>Links to wireframes and brand design guidelines</h2><ul><li>Not documented yet.</li></ul></section>
+<section><h2>Browser and email capture</h2><ul><li>A Chrome extension action is available only on an explicitly supported page or after the user selects page content. It never captures in the background unless Gmail automation is separately enabled.</li><li>The extension presents a local review panel before transfer. It separates amount, currency, exponent, direction, date, account, description, and source provenance; uncertain values are labeled and editable.</li><li>The primary action sends a draft to Ybud. The Ybud staging review remains the only place that can confirm financial-record handling, and the extension never displays a committed or saved-ledger success state on its own.</li><li>Connection, permission, stale-source, malformed-data, and limit errors give a safe retry or cancel action without exposing email contents.</li><li>Gmail permission and automation controls show the requested access, current status, and revoke action; automation is off by default.</li></ul></section>
   </main>
 </body>
 </html>

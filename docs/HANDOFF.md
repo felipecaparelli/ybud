@@ -13,15 +13,17 @@ docs/ARCHITECTURE.md | release results -> docs/RELEASE-CHECKLIST.md |
 requirements and UI -> PROPOSED block in SPEC or DESIGN. Only leftovers stay here.
 
 ## Where we left off
-- (2026-12-08) M2 foundation is scaffolded on `copilot/initial-definition-architecture-review`; Windows 11 release build, local launch, frontend build, Rust test, and docs check pass.
+- (2026-12-08) M2 foundation is merged to `main`; Windows 11 release build, local launch, frontend build, Rust checks, and docs check passed.
+- (2026-12-08) Synthetic-only account migration, fixture repository, atomicity tests, and file-reopen persistence checks are implemented without a production database path.
+- (2026-12-08) M3 statement staging accepts CSV/XLSX, synthetic account selection, mapping/row preview, explicit duplicate decisions, and session-only Save/Cancel; 7 UI tests, 21 Rust tests, Windows release/launch, 12 docs checks, Impeccable detection, and fresh-context review pass. M6 browser/email capture is separately proposed; neither slice implements durable or ledger capture.
 
 ## Next
-- (2026-12-08) Review `docs/SPEC.md` and `docs/DESIGN.md`, then accept or revise the PROPOSED blocks.
-- (2026-12-08) Review the M2 foundation diff and verified Windows launch, then approve the next account/synthetic-data ready card before feature work.
+- (2026-12-08) Review the remaining proposed SPEC and DESIGN content; AC-1 through AC-3 and the scoped statement-import dashboard DESIGN are accepted.
+- (2026-12-08) Validate M2 on macOS Apple Silicon, then prepare a ready card for durable protected import or another approved M3 slice; review M6 and resolve FQ-1 through FQ-4 before a Capture ready card.
 
 ## Waiting
-- (2026-12-08) Waiting for developer approval of all PROPOSED requirements and design.
-- (2026-12-08) No open SPEC interview questions remain. AC-1 through AC-12 and the migrated DESIGN still await product-owner acceptance.
+- (2026-12-08) Waiting for developer approval of remaining PROPOSED requirements and design.
+- (2026-12-08) No open SPEC interview questions remain. AC-4 through AC-12, browser/email AC-40 through AC-44, and unrelated migrated DESIGN remain proposed and unimplemented.
 
 ## Assumed
 - (2026-12-08) Ybud is a solo-developer project using one shared handoff file.
@@ -31,6 +33,8 @@ requirements and UI -> PROPOSED block in SPEC or DESIGN. Only leftovers stay her
 - (2026-12-08) Future Shared changes and releases use what-if edge-case review.
 - (2026-12-08) Developer accepted the interview-derived requirements in SPEC AC-13 through AC-39.
 - (2026-12-08) M2 foundation ready card approved and implemented. macOS Apple Silicon validation remains unavailable in this Windows environment.
+- (2026-12-08) Synthetic account persistence ready card approved and implemented; no production database, Accounts UI, or real financial data path is opened.
+- (2026-12-08) M3 staged-import ready card approved and implemented. AC-1 through AC-3 and the scoped dashboard DESIGN are accepted; protected durable storage remains blocked.
 
 ## Trap
 - (2026-12-08) (none)

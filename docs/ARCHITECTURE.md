@@ -3,19 +3,22 @@
 Verified: Not reviewed. Architecture below is proposed.
 
 ## Stack
-The M2 foundation uses React 19.3.1, TypeScript 6.0.3, Vite 8.4.2, Tauri 2.13.0,
-Rust 1.100.1, and bundled rusqlite 0.43.0. The npm and Cargo lockfiles pin the
-resolved graph. React is presentation, Rust owns domain services, and SQLite
-repositories are planned to persist data. SQLite is currently unencrypted and
-used only by an in-memory migration test; no real-data connection is opened.
+The M2 foundation and M3 staging slice use React 19.3.1, TypeScript 6.0.3, Vite
+8.4.2, Tauri 2.13.0, Rust 1.100.1, and bundled rusqlite 0.43.0. Statement
+review uses csv 1.4.0, calamine 0.32.0, and zip 4.6 in Rust. Vitest 5.1.2 and
+jsdom 31.0.1 exercise the frontend flow. The npm and Cargo lockfiles pin the resolved
+graph. React is presentation, Rust owns parser/state services, and SQLite
+repositories are planned to persist production data. SQLite is currently
+unencrypted and used by the in-memory foundation check and synthetic
+persistence tests; no real-data connection is opened.
 
 The stack built and launched on Windows 11. macOS Apple Silicon remains
 unvalidated on its target environment.
 
 ## Folder layout
 Current layout:
-- `src/`: React/TypeScript Tauri shell and light/dark styles.
-- `src-tauri/src/`: Tauri entry point, IPC health command, and persistence boundary.
+- `src/`: React/TypeScript Tauri shell, light/dark styles, and `import/` staged-review modules.
+- `src-tauri/src/`: Tauri entry point, IPC commands, persistence boundary, parsers, and in-memory import state.
 - `src-tauri/migrations/`: numbered SQLite migration SQL.
 - `public/`, `index.html`, `vite.config.ts`: static shell and Vite build.
 - `scripts/`: docs and foundation test runners.
@@ -25,6 +28,7 @@ Current layout:
 ```text
 npm install
 npm run typecheck
+npm run test:import
 npm run build
 npm run tauri dev
 npm run tauri build -- --no-bundle
@@ -37,7 +41,7 @@ Use stable opaque IDs, foreign keys, explicit constraints, and transactional
 writes. Money is a signed integer minor unit plus currency and exponent. Dates
 are ISO calendar dates and timestamps are UTC.
 
-Core entities are institutions, accounts, import templates/batches/sources/rows,
+Core production entities are institutions, accounts, import templates/batches/sources/rows,
 transactions and classifications, categories and rules, tags, recurring
 definitions and sources, budgets, projection scenarios and entries, application
 settings, audit/undo records, and FX rates. Import batches stage before atomic
@@ -50,13 +54,33 @@ and otherwise store their definition ID, scheduled/estimated dates, amount,
 method, reference period, and override state. Quarter and annual dates derive
 from the anchor, not the previous adjusted occurrence.
 
-The frontend currently calls one IPC command, `health_check`, which validates
-the bundled SQLite migration against an in-memory connection. Future Tauri
-commands expose only required account, import, classification, recurrence,
-projection, and backup operations. The frontend never accesses SQLite directly.
+The frontend calls `list_synthetic_accounts`,
+`parse_statement_batch`, `update_statement_mapping`, `save_staged_batch`, and
+`cancel_staged_batch`. The frontend never accesses SQLite or the filesystem
+through a Tauri capability. Browse/drop bytes cross IPC only after the UI
+enforces CSV/XLSX extension and size limits; Rust repeats those safety checks.
 
-`0001_init.sql` creates only the `schema_migrations` record and stores no
-financial or user data. The test verifies idempotent migration application.
+The approved import slice is session-only. Rust managed state owns the selected
+source bytes, parsed files, mappings, duplicate decisions, and saved staging
+result until cancellation or process exit. A Save atomically replaces the
+current in-memory staged result; it does not create `import_batches`,
+transactions, or other durable rows. Reopening the app discards staging.
+Per-file input is limited to 20 MiB and aggregate input to 50 MiB. CSV and XLSX
+parsing is limited to 64 columns and 100,000 rows per file. Only 50 rows per
+file cross IPC in a preview. XLSX archive expansion is preflighted across at
+most 1,000 entries before Calamine parses shared strings or worksheets. A single
+50 MiB retained-expansion budget is shared across every parsed file in the batch.
+Raw values are retained in memory and are never
+logged. Equal mapped values create a candidate that requires an explicit Keep or
+Skip decision and never auto-suppress a row. Saved staging retains those
+decisions beside the live-session source for later commit work.
+
+`0001_init.sql` creates only the `schema_migrations` record. The second migration
+creates a separately named `synthetic_accounts` table with no balance or financial
+ledger fields. The application still opens only an in-memory database for its
+health check; a temporary file is opened only in the synthetic reopen test.
+Neither path is a production account store. Migrations, deterministic synthetic
+fixtures, and their writes must be idempotent or atomic.
 
 ## Auth & security
 There is no login or network account. The release boundary protects statements,
@@ -96,7 +120,8 @@ or telemetry infrastructure without approval.
 - Rust 1.100.1 and Cargo 1.100.1 use the stable MSVC toolchain.
 - Visual C++ Build Tools 17.14.37906.3 and WebView2 158.0.4370.61 are present for Windows 11.
 - React 19.3.1, TypeScript 6.0.3, Vite 8.4.2, Tauri 2.13.0, and rusqlite 0.43.0 are locked.
-- No staging, production, accounts, ports, or remote services are configured.
+- Session-only statement staging is implemented; no production account, durable
+  import, port, or remote service is configured.
 - No secrets or `.env` values are required in Phase 1.
 
 ## Operations
@@ -122,7 +147,7 @@ runs migration as a dry run, and atomically replaces only after validation.
 
 ## Testing
 - What must be tested: precise money, import atomicity, duplicate review, categories and undo, recurrence, scenarios, currencies, encryption, backups, recovery, accessibility, and offline persistence.
-- Tools: npm, TypeScript, Vite, Cargo, Rust's built-in test harness, and Python 3.8+ for docs.
+- Tools: npm, TypeScript, Vite, Vitest/jsdom, Cargo, Rust's built-in test harness, and Python 3.8+ for docs.
 - Minimum bar: targeted tests and docs check; affected-area plus what-if edge cases for Shared changes; full regression before release.
 - Docs check: `python scripts/check-docs.py`. The script writes `test-results/docs.md` and `test-results/status.md`.
 - Checked, not secrets (developer decision; docs check 9 skips these lines): (none)
@@ -130,15 +155,16 @@ runs migration as a dry run, and atomically replaces only after validation.
 - Stronger checks: what-if cases for Shared changes and releases.
 
 ### Area map
-One row exists per planned area. Code and test cells remain unimplemented until their approved work starts.
+One row exists per planned area. A filled row describes only the behavior of its approved ready card.
 
 | Area | Code (folders or files) | Entry points | Tests | Command (this area only) | ACs | Depends on | Confidence | Verified |
 |---|---|---|---|---|---|---|---|---|
-| Import | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-1, AC-2, AC-3, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28 | Domain, Persistence, Security, Transactions | Inferred | |
+| Import | `src/import/`, `src-tauri/src/import.rs` | `src/import/ImportDashboard.tsx`, `parse_statement_batch` | `src/import/tests/ImportDashboard.test.tsx`, `src-tauri/src/import.rs` | `npm run test:import`; `cargo test --manifest-path src-tauri/Cargo.toml import::tests` | AC-1, AC-2, AC-3, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28 | Domain, Platform, Security | Medium | 2026-12-08 |
 | Transactions | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-4, AC-5, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-21 | Domain, Persistence | Inferred | |
 | Recurrence | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-6, AC-7, AC-34, AC-35 | Transactions, Domain | Inferred | |
 | Planning | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-8, AC-9, AC-10, AC-20, AC-29, AC-36, AC-37, AC-38, AC-39 | Transactions, Recurrence, Domain | Inferred | |
-| Platform | `src/`, `src-tauri/` | `src/main.tsx`, `src-tauri/src/main.rs` | `src-tauri/src/persistence.rs` | `npm run test:foundation` | AC-11, AC-12, AC-30, AC-31, AC-32, AC-33 | Docs, Persistence, Security | Inferred | |
+| Platform | `src/`, `src-tauri/` | `src/main.tsx`, `src-tauri/src/main.rs` | `src-tauri/src/persistence.rs`, `src-tauri/src/synthetic_accounts.rs` | `npm run test:foundation` | AC-11, AC-12, AC-30, AC-31, AC-32, AC-33 | Docs, Persistence, Security | Medium | 2026-12-08 |
+| Capture | (Not implemented) | (Proposed Chrome extension and Gmail integration) | (Not implemented) | (Not established) | AC-40, AC-41, AC-42, AC-43, AC-44 | Import, Platform, Security | Inferred | |
 | Docs | `scripts/check-docs.py`, `scripts/test.mjs` | | `test-results/docs.md` | `python scripts/check-docs.py` | | | High | |
 
 ## Links to diagrams
