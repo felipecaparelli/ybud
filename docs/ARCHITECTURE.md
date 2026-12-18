@@ -1,6 +1,10 @@
 > Project: Ybud
 
-Verified: Not reviewed. Architecture below is proposed.
+Verified: 2026-12-18
+
+The as-built sections and the Platform and Import area map rows were reviewed and
+accepted by Felipe on 2026-12-18. Sections that describe planned behavior
+(encryption, backups, releases, unbuilt areas) remain proposed.
 
 ## Stack
 The M2 foundation and M3 staging slice use React 19.3.1, TypeScript 6.0.3, Vite
@@ -75,7 +79,7 @@ logged. Equal mapped values create a candidate that requires an explicit Keep or
 Skip decision and never auto-suppress a row. Saved staging retains those
 decisions beside the live-session source for later commit work.
 
-Import as built (inferred from code, 2026-12-17; `src-tauri/src/import.rs`,
+Import as built (from code, 2026-12-17; accepted 2026-12-18; `src-tauri/src/import.rs`,
 `src/import/`):
 - Mapping covers only date, description, and amount. Header aliases are
   detected automatically, the user can remap each file, and the three columns
@@ -110,7 +114,7 @@ health check; a temporary file is opened only in the synthetic reopen test.
 Neither path is a production account store. Migrations, deterministic synthetic
 fixtures, and their writes must be idempotent or atomic.
 
-As built (inferred from code, 2026-12-17): `persistence::initialize` enables
+As built (from code, 2026-12-17; accepted 2026-12-18): `persistence::initialize` enables
 foreign keys and applies every migration in one transaction, so a failing
 migration rolls back all of them. `health_check` runs that migration and the
 synthetic seed on a fresh in-memory database; no frontend code calls it.
@@ -131,7 +135,7 @@ passphrase design, and irreversible-loss or recovery behavior. Restrict Tauri
 IPC, navigation, file access, and resource use. Never execute imported content,
 store plaintext secrets, or put statements in diagnostics.
 
-As built (inferred from code, 2026-12-17): `src-tauri/capabilities/default.json`
+As built (from code, 2026-12-17; accepted 2026-12-18): `src-tauri/capabilities/default.json`
 grants only `core:default` to the `main` window; no filesystem, dialog, shell,
 or HTTP plugin is installed. The content security policy in
 `src-tauri/tauri.conf.json` limits scripts, styles, images, and fonts to the app
@@ -201,15 +205,15 @@ runs migration as a dry run, and atomically replaces only after validation.
 
 ### Area map
 One row exists per planned area. A filled row describes only the behavior of its approved ready card.
-Rows with Confidence Inferred were updated from code by the as-built review on 2026-12-17: inferred from code, needs developer review.
+The Platform and Import rows were updated from code by the as-built review on 2026-12-17 and accepted by the developer on 2026-12-18. Rows with Confidence Inferred describe planned areas that have no code yet.
 
 | Area | Code (folders or files) | Entry points | Tests | Command (this area only) | ACs | Depends on | Confidence | Verified |
 |---|---|---|---|---|---|---|---|---|
-| Import | `src/import/`, `src-tauri/src/import.rs` | `src/import/ImportDashboard.tsx`, `parse_statement_batch`, `update_statement_mapping`, `save_staged_batch`, `cancel_staged_batch` | `src/import/tests/ImportDashboard.test.tsx`, `src-tauri/src/import.rs` | `npm run test:import`; `cargo test --manifest-path src-tauri/Cargo.toml import::tests` | AC-1, AC-2, AC-3, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-45, AC-46 | Domain, Platform, Security | Inferred | 2026-12-08 |
+| Import | `src/import/`, `src-tauri/src/import.rs` | `src/import/ImportDashboard.tsx`, `parse_statement_batch`, `update_statement_mapping`, `save_staged_batch`, `cancel_staged_batch` | `src/import/tests/ImportDashboard.test.tsx`, `src-tauri/src/import.rs` | `npm run test:import`; `cargo test --manifest-path src-tauri/Cargo.toml import::tests` | AC-1, AC-2, AC-3, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-45, AC-46 | Domain, Platform, Security | High | 2026-12-18 |
 | Transactions | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-4, AC-5, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-21 | Domain, Persistence | Inferred | |
 | Recurrence | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-6, AC-7, AC-34, AC-35 | Transactions, Domain | Inferred | |
 | Planning | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-8, AC-9, AC-10, AC-20, AC-29, AC-36, AC-37, AC-38, AC-39 | Transactions, Recurrence, Domain | Inferred | |
-| Platform | `src/`, `src-tauri/`, `scripts/tauri.mjs`, `scripts/launch-smoke.mjs` | `src/main.tsx`, `src/App.tsx`, `src-tauri/src/main.rs`, `src-tauri/src/lib.rs`, `health_check`, `list_synthetic_accounts` | `src-tauri/src/persistence.rs`, `src-tauri/src/synthetic_accounts.rs`, `scripts/launch-smoke.mjs` | `npm run test:foundation` (full suite only) | AC-11, AC-12, AC-30, AC-31, AC-32, AC-33 | Docs, Persistence, Security | Inferred | 2026-12-08 |
+| Platform | `src/`, `src-tauri/`, `scripts/tauri.mjs`, `scripts/launch-smoke.mjs` | `src/main.tsx`, `src/App.tsx`, `src-tauri/src/main.rs`, `src-tauri/src/lib.rs`, `health_check`, `list_synthetic_accounts` | `src-tauri/src/persistence.rs`, `src-tauri/src/synthetic_accounts.rs`, `scripts/launch-smoke.mjs` | `npm run test:foundation` (full suite only) | AC-11, AC-12, AC-30, AC-31, AC-32, AC-33 | Docs, Persistence, Security | High | 2026-12-18 |
 | Capture | (Not implemented) | (Proposed Chrome extension and Gmail integration) | (Not implemented) | (Not established) | AC-40, AC-41, AC-42, AC-43, AC-44 | Import, Platform, Security | Inferred | |
 | Docs | `scripts/check-docs.py`, `scripts/test.mjs` | | `scripts/check-docs.py` | `python scripts/check-docs.py` | | | High | |
 
