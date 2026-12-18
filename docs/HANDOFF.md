@@ -24,6 +24,7 @@ requirements and UI -> PROPOSED block in SPEC or DESIGN. Only leftovers stay her
 ## Waiting
 - (2026-12-08) Waiting for developer approval of remaining PROPOSED requirements and design.
 - (2026-12-08) No open SPEC interview questions remain. AC-4 through AC-12, browser/email AC-40 through AC-44, and unrelated migrated DESIGN remain proposed and unimplemented.
+- (2026-12-17) Claude Code takeover questions: next decision note number (`0004-` or `ADR-004-`); what the "Impeccable detector" is and its command; whether to update the "Phase 1" reason of the first Conventions rule in `AGENTS.md`; whether `scripts/check-docs.py` is an unmodified KEEL 2.3.0 reference copy.
 
 ## Assumed
 - (2026-12-08) Ybud is a solo-developer project using one shared handoff file.

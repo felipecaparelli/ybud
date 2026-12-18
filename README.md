@@ -9,10 +9,11 @@ Organize → Plan**: import CSV/XLSX statements, organize transactions, detect
 and confirm recurrence, compare projections, review reports, and back up or
 restore local data.
 
-The repository is in M2 foundation. The Phase 1 architecture is approved, the
-React/Tauri desktop shell builds on Windows, and the initial SQLite migration
-boundary has one passing test. Financial features and real-data persistence are
-not implemented.
+The Phase 1 architecture is approved. M2 has a React/Tauri application, a
+versioned migration boundary, synthetic account persistence, and a passing
+foundation test workflow on Windows; macOS Apple Silicon is not yet validated.
+M3 begins with session-only CSV/XLSX statement staging on Windows. No ledger
+transaction, real-data connection, or production encryption is implemented.
 
 ## Run it
 - Prerequisites: Node.js 22, stable Rust, Visual C++ Build Tools 2022, and WebView2 on Windows.

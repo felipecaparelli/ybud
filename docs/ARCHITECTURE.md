@@ -20,7 +20,7 @@ Current layout:
 - `src/`: React/TypeScript Tauri shell, light/dark styles, and `import/` staged-review modules.
 - `src-tauri/src/`: Tauri entry point, IPC commands, persistence boundary, parsers, and in-memory import state.
 - `src-tauri/migrations/`: numbered SQLite migration SQL.
-- `public/`, `index.html`, `vite.config.ts`: static shell and Vite build.
+- `index.html`, `vite.config.ts`: static shell and Vite build.
 - `scripts/`: docs and foundation test runners.
 - `docs/`: KEEL requirements, architecture, plans, decisions, and release gates.
 
@@ -115,7 +115,7 @@ release. Do not add CI/CD, public stores, registration, licensing, subscription,
 or telemetry infrastructure without approval.
 
 ## Environment facts
-- This repository is in a Git worktree on branch `copilot/initial-definition-architecture-review`.
+- This repository is a Git clone; work happens on branch `main`.
 - Node.js 22.22.2 and npm 10.9.7 run the frontend.
 - Rust 1.100.1 and Cargo 1.100.1 use the stable MSVC toolchain.
 - Visual C++ Build Tools 17.14.37906.3 and WebView2 158.0.4370.61 are present for Windows 11.
@@ -165,7 +165,7 @@ One row exists per planned area. A filled row describes only the behavior of its
 | Planning | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-8, AC-9, AC-10, AC-20, AC-29, AC-36, AC-37, AC-38, AC-39 | Transactions, Recurrence, Domain | Inferred | |
 | Platform | `src/`, `src-tauri/` | `src/main.tsx`, `src-tauri/src/main.rs` | `src-tauri/src/persistence.rs`, `src-tauri/src/synthetic_accounts.rs` | `npm run test:foundation` | AC-11, AC-12, AC-30, AC-31, AC-32, AC-33 | Docs, Persistence, Security | Medium | 2026-12-08 |
 | Capture | (Not implemented) | (Proposed Chrome extension and Gmail integration) | (Not implemented) | (Not established) | AC-40, AC-41, AC-42, AC-43, AC-44 | Import, Platform, Security | Inferred | |
-| Docs | `scripts/check-docs.py`, `scripts/test.mjs` | | `test-results/docs.md` | `python scripts/check-docs.py` | | | High | |
+| Docs | `scripts/check-docs.py`, `scripts/test.mjs` | | `scripts/check-docs.py` | `python scripts/check-docs.py` | | | High | |
 
 ## Links to diagrams
 (Not documented yet.)
