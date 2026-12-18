@@ -9,7 +9,7 @@ Newest entries first. Do not delete old entries. If a finding is no longer true,
 - **Outcome:**
   - Built but not specified: import limits and CSV/XLSX structure rules (proposed as `SPEC.md` AC-45 and AC-46); synthetic accounts and the in-memory `health_check` (test scaffolding, no AC needed); session-only staging (scoped by the M3 ready card).
   - Specified but not built: durable atomic commit (AC-1 is met only in memory); AC-4 to AC-21 and AC-29 to AC-39 have no code; in Import, AC-22, AC-24, and AC-26 to AC-28 need stored data and external IDs; AC-25 has Keep and Skip but not Link Records, Review Later, bulk actions, or an audit record.
-  - Design difference: the accepted DESIGN says the user chooses one target account; the code preselects the first synthetic account.
+  - Design difference: the accepted DESIGN says the user chooses one target account; the code preselected the first synthetic account. Fixed 2026-12-18: the user must now choose.
   - Superseded approaches in code: none found.
   - Tests: only `src/import/tests/ImportDashboard.test.tsx` names ACs (AC-1 to AC-3); the 21 Rust tests name none. The Platform area has no command that runs only its tests. The UI shell has no test of its own beyond build and launch.
   - Secrets: none found in `src/`, `src-tauri/src/`, `scripts/`, or the config files.

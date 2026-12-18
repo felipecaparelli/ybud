@@ -98,8 +98,10 @@ Import as built (inferred from code, 2026-12-17; `src-tauri/src/import.rs`,
   every candidate. A failed Save keeps the previous saved batch. A new parse
   replaces the draft but keeps the previous saved batch until the next Save or
   Cancel; Cancel clears both.
-- The frontend preselects the first synthetic account and sends file bytes over
-  IPC as a JSON array of numbers.
+- The frontend preselects no account: Open review stays disabled until the user
+  chooses one, and Cancel or Stage another clears the choice (changed
+  2026-12-18 to match the accepted DESIGN). File bytes cross IPC as a JSON
+  array of numbers.
 
 `0001_init.sql` creates only the `schema_migrations` record. The second migration
 creates a separately named `synthetic_accounts` table with no balance or financial
@@ -203,7 +205,7 @@ Rows with Confidence Inferred were updated from code by the as-built review on 2
 
 | Area | Code (folders or files) | Entry points | Tests | Command (this area only) | ACs | Depends on | Confidence | Verified |
 |---|---|---|---|---|---|---|---|---|
-| Import | `src/import/`, `src-tauri/src/import.rs` | `src/import/ImportDashboard.tsx`, `parse_statement_batch`, `update_statement_mapping`, `save_staged_batch`, `cancel_staged_batch` | `src/import/tests/ImportDashboard.test.tsx`, `src-tauri/src/import.rs` | `npm run test:import`; `cargo test --manifest-path src-tauri/Cargo.toml import::tests` | AC-1, AC-2, AC-3, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28 | Domain, Platform, Security | Inferred | 2026-12-08 |
+| Import | `src/import/`, `src-tauri/src/import.rs` | `src/import/ImportDashboard.tsx`, `parse_statement_batch`, `update_statement_mapping`, `save_staged_batch`, `cancel_staged_batch` | `src/import/tests/ImportDashboard.test.tsx`, `src-tauri/src/import.rs` | `npm run test:import`; `cargo test --manifest-path src-tauri/Cargo.toml import::tests` | AC-1, AC-2, AC-3, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28, AC-45, AC-46 | Domain, Platform, Security | Inferred | 2026-12-08 |
 | Transactions | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-4, AC-5, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-21 | Domain, Persistence | Inferred | |
 | Recurrence | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-6, AC-7, AC-34, AC-35 | Transactions, Domain | Inferred | |
 | Planning | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-8, AC-9, AC-10, AC-20, AC-29, AC-36, AC-37, AC-38, AC-39 | Transactions, Recurrence, Domain | Inferred | |

@@ -84,6 +84,16 @@ async function chooseFiles(files: File[]) {
   });
 }
 
+/** Selects a target account the way a user does, through the account list. */
+async function chooseAccount(accountId: string) {
+  const select = document.querySelector("#target-account") as HTMLSelectElement;
+  const setValue = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value")?.set;
+  setValue?.call(select, accountId);
+  await act(async () => {
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+}
+
 function preview(overrides: Partial<ImportPreview> = {}): ImportPreview {
   return {
     accountId: "synthetic-checking",
@@ -125,6 +135,24 @@ describe("ImportDashboard AC-1, AC-2, and AC-3", () => {
     expect(() => button("Open review")).toThrow("Button not found");
   });
 
+  it("preselects no account and opens review only after the user chooses one", async () => {
+    mockAccounts();
+    await renderDashboard();
+    await chooseFiles([statementFile("statement.csv")]);
+
+    const select = document.querySelector("#target-account") as HTMLSelectElement;
+    expect(select.value).toBe("");
+    expect(button("Open review").disabled).toBe(true);
+
+    await chooseAccount("synthetic-checking");
+    expect(select.value).toBe("synthetic-checking");
+    expect(button("Open review").disabled).toBe(false);
+    expect(invokeMock).not.toHaveBeenCalledWith(
+      "parse_statement_batch",
+      expect.anything(),
+    );
+  });
+
   it("requires an account and explicit review before saving a selected file", async () => {
     const parsed = preview();
     const saved: SaveResult = {
@@ -148,6 +176,7 @@ describe("ImportDashboard AC-1, AC-2, and AC-3", () => {
       expect.anything(),
     );
 
+    await chooseAccount("synthetic-checking");
     await act(async () => {
       button("Open review").click();
       await Promise.resolve();
@@ -193,6 +222,7 @@ describe("ImportDashboard AC-1, AC-2, and AC-3", () => {
     });
     await renderDashboard();
     await chooseFiles([statementFile("broken.csv")]);
+    await chooseAccount("synthetic-checking");
     await act(async () => {
       button("Open review").click();
       await Promise.resolve();
@@ -213,6 +243,9 @@ describe("ImportDashboard AC-1, AC-2, and AC-3", () => {
       "save_staged_batch",
       expect.anything(),
     );
+    // A new batch needs a new account choice; the cancelled choice is not carried over.
+    await chooseFiles([statementFile("next.csv")]);
+    expect((document.querySelector("#target-account") as HTMLSelectElement).value).toBe("");
   });
 
   it("waits for explicit duplicate decisions before saving", async () => {
@@ -243,6 +276,7 @@ describe("ImportDashboard AC-1, AC-2, and AC-3", () => {
     });
     await renderDashboard();
     await chooseFiles([statementFile("statement.csv")]);
+    await chooseAccount("synthetic-checking");
     await act(async () => {
       button("Open review").click();
       await Promise.resolve();
@@ -290,6 +324,7 @@ describe("ImportDashboard AC-1, AC-2, and AC-3", () => {
     });
     await renderDashboard();
     await chooseFiles([statementFile("statement.csv")]);
+    await chooseAccount("synthetic-checking");
     await act(async () => {
       button("Open review").click();
       await Promise.resolve();
@@ -337,6 +372,7 @@ describe("ImportDashboard AC-1, AC-2, and AC-3", () => {
     });
     await renderDashboard();
     await chooseFiles([statementFile("statement.csv")]);
+    await chooseAccount("synthetic-checking");
     await act(async () => {
       button("Open review").click();
       await Promise.resolve();

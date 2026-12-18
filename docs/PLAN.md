@@ -132,3 +132,4 @@ financial-calculation tests must pass.
 | Approve browser and email capture feature plan | Felipe | Capture, Import, Platform, Docs | `docs/SPEC.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/PLAN.md` | Proposed | M6 | 2026-12-08 |
 | Validate macOS Apple Silicon toolchain | Felipe | Platform | `docs/ARCHITECTURE.md` | Blocked | matching macOS target | |
 | Validate encryption and key lifecycle | | Security, Persistence | `docs/ARCHITECTURE.md`, `docs/decisions/ADR-002-local-database.md` | Blocked | M1 approval | |
+| Require an explicit import account choice (no preselected account), per accepted DESIGN | Felipe / Claude Code | Import | `src/import/ImportDashboard.tsx`, `src/import/tests/ImportDashboard.test.tsx` | Done | `main` | 2026-12-18 |

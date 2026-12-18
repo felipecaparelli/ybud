@@ -88,8 +88,8 @@ export function ImportDashboard() {
   useEffect(() => {
     void listSyntheticAccounts()
       .then((available) => {
+        // No account is preselected: the accepted DESIGN requires the user to choose one.
         setAccounts(available);
-        setAccountId(available[0]?.id ?? "");
       })
       .catch((loadError: unknown) => {
         setError(errorMessage(loadError));
@@ -239,6 +239,7 @@ export function ImportDashboard() {
     setPreview(null);
     setSaved(null);
     setDecisions({});
+    setAccountId("");
     setError("");
     setStatus(message);
   }
@@ -384,9 +385,9 @@ export function ImportDashboard() {
                   onChange={(event) => setAccountId(event.target.value)}
                   disabled={accounts.length === 0}
                 >
-                  {accounts.length === 0 ? (
-                    <option value="">Loading synthetic accounts...</option>
-                  ) : null}
+                  <option value="">
+                    {accounts.length === 0 ? "Loading synthetic accounts..." : "Choose an account"}
+                  </option>
                   {accounts.map((account) => (
                     <option key={account.id} value={account.id}>
                       {account.name} · {account.currencyCode}

@@ -45,6 +45,8 @@ Never mark a check passed without running it. A human gives final approval.
 | AC-37 | Limited history is disclosed and never invents an amount | Both | Not run: application not implemented |
 | AC-38 | Recurrence money and date boundaries are exact | Automated | Not run: application not implemented |
 | AC-39 | Recurrence edits remain scenario-local and preserve history | Automated | Not run: application not implemented |
+| AC-45 | Import limits reject oversized, empty, or unsupported input with sanitized messages | Automated | Not run: Rust import tests cover these limits but do not yet name AC-45 |
+| AC-46 | CSV/XLSX structure errors reject the file with row numbers; first worksheet only | Automated | Not run: Rust import tests cover these rules but do not yet name AC-46 |
 | AC-40 | Explicit browser selection opens a review without auto-commit | Both | Not run: future feature not implemented |
 | AC-41 | Extracted fields remain exact, labeled, editable, and traceable | Both | Not run: future feature not implemented |
 | AC-42 | Ybud accepts only validated browser drafts into staging | Automated | Not run: future feature not implemented |
