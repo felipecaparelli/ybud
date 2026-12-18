@@ -93,6 +93,11 @@ Accepted 2026-12-08 by Felipe.
 - **AC-2:** Given an uncertain duplicate, when equal-value transactions may be different, then the user reviews and explicitly imports or skips the candidate.
 - **AC-3:** Given invalid rows or a parser error, when import preview runs, then sanitized errors are shown and the original source remains available.
 
+> PROPOSED 2026-12-17 (Claude Code, as-built review): add AC-45 and AC-46. Inferred from code, needs developer review.
+> - **AC-45:** Given a statement selection, when a file is not CSV or XLSX, is empty, or is larger than 20 MiB, the batch is larger than 50 MiB, a file has more than 64 columns or 100,000 data rows, or an XLSX archive has more than 1,000 entries or expands beyond the 50 MiB batch budget, then the problem is shown with a sanitized message and the batch cannot be saved.
+> - **AC-46:** Given a CSV with a blank record or a row whose column count differs from its header, or an XLSX data row with values beyond its header columns, when the file is parsed, then the file is rejected with the row number where known; only the first XLSX worksheet is read.
+> Reason: these rules exist in code but in no requirement. Code: src-tauri/src/import.rs, src/import/ImportDashboard.tsx.
+
 > PROPOSED 2026-12-08 (Documentation migration; AC-1 through AC-3 accepted separately):
 > ### Organize - Area: Transactions
 > - **AC-4:** Given selected transactions, when the user applies a bulk category or rule, then the operation is auditable, undoable, and a manual category has precedence.

@@ -75,12 +75,47 @@ logged. Equal mapped values create a candidate that requires an explicit Keep or
 Skip decision and never auto-suppress a row. Saved staging retains those
 decisions beside the live-session source for later commit work.
 
+Import as built (inferred from code, 2026-12-17; `src-tauri/src/import.rs`,
+`src/import/`):
+- Mapping covers only date, description, and amount. Header aliases are
+  detected automatically, the user can remap each file, and the three columns
+  must differ. Mapped values stay text: no date, amount, sign, or currency is
+  parsed, and the account currency is not applied.
+- CSV: a header row and at least 1 data row are required; cells are trimmed; a
+  blank record or a row with a different column count rejects the file. XLSX:
+  only the first worksheet is read; a data row with values beyond the header
+  columns rejects the file; error cells become `#ERROR`; numbers and dates
+  become text. File names keep only their base name, without control
+  characters, up to 120 characters.
+- A file that fails to parse stays in the batch with its error and its source
+  bytes; the batch cannot be saved until it is removed or fixed.
+- Duplicate candidates are found only inside the current batch, never against
+  stored data. The key is the trimmed date, the lowercased description, and the
+  amount text, so differently formatted equal values do not match. Each later
+  match is paired with the first occurrence. The decisions are Keep or Skip;
+  Skip only records the decision and the saved row count still includes the row.
+- Save checks every row, not only the 50 previewed rows, and needs a decision for
+  every candidate. A failed Save keeps the previous saved batch. A new parse
+  replaces the draft but keeps the previous saved batch until the next Save or
+  Cancel; Cancel clears both.
+- The frontend preselects the first synthetic account and sends file bytes over
+  IPC as a JSON array of numbers.
+
 `0001_init.sql` creates only the `schema_migrations` record. The second migration
 creates a separately named `synthetic_accounts` table with no balance or financial
 ledger fields. The application still opens only an in-memory database for its
 health check; a temporary file is opened only in the synthetic reopen test.
 Neither path is a production account store. Migrations, deterministic synthetic
 fixtures, and their writes must be idempotent or atomic.
+
+As built (inferred from code, 2026-12-17): `persistence::initialize` enables
+foreign keys and applies every migration in one transaction, so a failing
+migration rolls back all of them. `health_check` runs that migration and the
+synthetic seed on a fresh in-memory database; no frontend code calls it.
+`list_synthetic_accounts` builds a fresh in-memory database on every call and
+returns two fixed records, `synthetic-checking` (USD, exponent 2) and
+`synthetic-credit-card` (EUR, exponent 2). Nothing persists between calls or
+app runs.
 
 ## Auth & security
 There is no login or network account. The release boundary protects statements,
@@ -93,6 +128,13 @@ SQLite-compatible encryption mechanism, OS key-store integration, optional
 passphrase design, and irreversible-loss or recovery behavior. Restrict Tauri
 IPC, navigation, file access, and resource use. Never execute imported content,
 store plaintext secrets, or put statements in diagnostics.
+
+As built (inferred from code, 2026-12-17): `src-tauri/capabilities/default.json`
+grants only `core:default` to the `main` window; no filesystem, dialog, shell,
+or HTTP plugin is installed. The content security policy in
+`src-tauri/tauri.conf.json` limits scripts, styles, images, and fonts to the app
+itself and allows connections only to Tauri IPC. The release profile in
+`src-tauri/Cargo.toml` strips symbols and aborts on panic.
 
 ## Hosting & deployment
 This is a local desktop application. There is no server or required cloud
@@ -123,6 +165,7 @@ or telemetry infrastructure without approval.
 - Session-only statement staging is implemented; no production account, durable
   import, port, or remote service is configured.
 - No secrets or `.env` values are required in Phase 1.
+- `npm run tauri dev` serves the frontend from Vite at `http://localhost:1420`; the app identifier is `com.felipecaparelli.ybud`, version 0.1.0.
 
 ## Operations
 Logging and diagnostics must omit statements, original rows, keys, and secrets.
@@ -151,19 +194,20 @@ runs migration as a dry run, and atomically replaces only after validation.
 - Minimum bar: targeted tests and docs check; affected-area plus what-if edge cases for Shared changes; full regression before release.
 - Docs check: `python scripts/check-docs.py`. The script writes `test-results/docs.md` and `test-results/status.md`.
 - Checked, not secrets (developer decision; docs check 9 skips these lines): (none)
-- Full regression command: `npm run test:foundation`
+- Full regression command: `npm run test:foundation`. It runs, in order: type-check, import UI tests, frontend build, all Rust tests, the Windows release build, a 5-second launch smoke of the release executable, and the docs check; it writes `test-results/latest.md`. The Platform area has no command that runs only its tests.
 - Stronger checks: what-if cases for Shared changes and releases.
 
 ### Area map
 One row exists per planned area. A filled row describes only the behavior of its approved ready card.
+Rows with Confidence Inferred were updated from code by the as-built review on 2026-12-17: inferred from code, needs developer review.
 
 | Area | Code (folders or files) | Entry points | Tests | Command (this area only) | ACs | Depends on | Confidence | Verified |
 |---|---|---|---|---|---|---|---|---|
-| Import | `src/import/`, `src-tauri/src/import.rs` | `src/import/ImportDashboard.tsx`, `parse_statement_batch` | `src/import/tests/ImportDashboard.test.tsx`, `src-tauri/src/import.rs` | `npm run test:import`; `cargo test --manifest-path src-tauri/Cargo.toml import::tests` | AC-1, AC-2, AC-3, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28 | Domain, Platform, Security | Medium | 2026-12-08 |
+| Import | `src/import/`, `src-tauri/src/import.rs` | `src/import/ImportDashboard.tsx`, `parse_statement_batch`, `update_statement_mapping`, `save_staged_batch`, `cancel_staged_batch` | `src/import/tests/ImportDashboard.test.tsx`, `src-tauri/src/import.rs` | `npm run test:import`; `cargo test --manifest-path src-tauri/Cargo.toml import::tests` | AC-1, AC-2, AC-3, AC-22, AC-23, AC-24, AC-25, AC-26, AC-27, AC-28 | Domain, Platform, Security | Inferred | 2026-12-08 |
 | Transactions | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-4, AC-5, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-21 | Domain, Persistence | Inferred | |
 | Recurrence | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-6, AC-7, AC-34, AC-35 | Transactions, Domain | Inferred | |
 | Planning | (Not implemented) | (Not implemented) | (Not implemented) | (Not established) | AC-8, AC-9, AC-10, AC-20, AC-29, AC-36, AC-37, AC-38, AC-39 | Transactions, Recurrence, Domain | Inferred | |
-| Platform | `src/`, `src-tauri/` | `src/main.tsx`, `src-tauri/src/main.rs` | `src-tauri/src/persistence.rs`, `src-tauri/src/synthetic_accounts.rs` | `npm run test:foundation` | AC-11, AC-12, AC-30, AC-31, AC-32, AC-33 | Docs, Persistence, Security | Medium | 2026-12-08 |
+| Platform | `src/`, `src-tauri/`, `scripts/tauri.mjs`, `scripts/launch-smoke.mjs` | `src/main.tsx`, `src/App.tsx`, `src-tauri/src/main.rs`, `src-tauri/src/lib.rs`, `health_check`, `list_synthetic_accounts` | `src-tauri/src/persistence.rs`, `src-tauri/src/synthetic_accounts.rs`, `scripts/launch-smoke.mjs` | `npm run test:foundation` (full suite only) | AC-11, AC-12, AC-30, AC-31, AC-32, AC-33 | Docs, Persistence, Security | Inferred | 2026-12-08 |
 | Capture | (Not implemented) | (Proposed Chrome extension and Gmail integration) | (Not implemented) | (Not established) | AC-40, AC-41, AC-42, AC-43, AC-44 | Import, Platform, Security | Inferred | |
 | Docs | `scripts/check-docs.py`, `scripts/test.mjs` | | `scripts/check-docs.py` | `python scripts/check-docs.py` | | | High | |
 
